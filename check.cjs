@@ -9,6 +9,6 @@ try {
   const r=audit(load(process.env.LOCALE_SOURCE),load(process.env.LOCALE_TARGET));
   console.log("Checked "+r.keys+" source keys; "+r.issues.length+" findings.");
   for(const i of r.issues.slice(0,200))console.log("Finding "+JSON.stringify(i));
-  if (r.issues.length) console.log("If this finding helped, star the Action or share feedback at https://github.com/vova12345678910/locale-proof-game-string-check.");
+  if (r.issues.length) console.log("If this finding helped, star the Action or share feedback in Discussions: https://github.com/vova12345678910/locale-proof-game-string-check/discussions.");
   process.exitCode=r.issues.length?1:0;
 }catch{console.error("Could not compare locales. Supply two valid JSON objects in the checkout (up to 16 MiB each).");process.exitCode=2;}
