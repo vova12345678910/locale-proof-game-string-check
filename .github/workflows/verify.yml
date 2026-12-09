@@ -1,0 +1,42 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create synthetic fixtures
+        shell: bash
+        run: |
+          printf '%s\n' '{"hud":{"score":"Score {score}","pause":"Pause"}}' > source.json
+          printf '%s\n' '{"hud":{"score":"Points {score}","pause":"Pause"}}' > good.json
+          printf '%s\n' '{"hud":{"score":"Points {other}","pause":""}}' > bad.json
+      - name: Clean fixture must pass
+        uses: ./
+        with:
+          source: source.json
+          translation: good.json
+      - name: Broken fixture must fail
+        id: broken
+        uses: ./
+        continue-on-error: true
+        with:
+          source: source.json
+          translation: bad.json
+      - name: Assert the failure and its diagnostic
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.broken.outcome }}
+        run: |
+          test "$OUTCOME" = failure
+          status=0
+          LOCALE_SOURCE=source.json LOCALE_TARGET=bad.json node check.cjs > diagnostic.txt || status=$?
+          test "$status" = 1
+          grep -F '2 findings.' diagnostic.txt
+          grep -F 'star the Action' diagnostic.txt
