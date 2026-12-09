@@ -1,2 +1,16 @@
-# locale-proof-game-string-check
-Check game translation keys and format placeholders in GitHub Actions.
+# Locale Proof Game String Check
+
+Compare two JSON game locales during a build. Detect missing or extra keys, empty translations, leaf type changes and mismatched brace or printf placeholders. The files stay on the runner. Requires Bash and Node.js 18 or later. ICU plural expressions are outside the supported grammar.
+
+```yaml
+steps:
+  - uses: actions/checkout@v4
+  - uses: vova12345678910/locale-proof-game-string-check@v1.0.0
+    with:
+      source: locales/en.json
+      translation: locales/fr.json
+```
+
+A clean comparison exits with status 0. Findings exit with status 1. Invalid inputs exit with status 2.
+
+[Locale Proof Studio](https://app.lava.top/products/07777724-8cd8-4059-9c74-f0b96ce79dcd) includes offline browser checks, a batch runner and JSON and JUnit reports for one studio. The perpetual internal-use team license costs $549.
