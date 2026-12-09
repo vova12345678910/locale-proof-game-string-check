@@ -9,7 +9,7 @@ Compare two JSON game locales during a build. Detect missing or extra keys, empt
 ```yaml
 steps:
   - uses: actions/checkout@v4
-  - uses: vova12345678910/locale-proof-game-string-check@9b0b669a6b6f089fa29a8333811d7340d4671136
+  - uses: vova12345678910/locale-proof-game-string-check@b3936ccb7c44e3bdc27b5abbc9a57e16bc84bd47
     with:
       source: locales/en.json
       translation: locales/fr.json
