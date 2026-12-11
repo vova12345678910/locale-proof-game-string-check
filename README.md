@@ -1,19 +1,63 @@
 # Locale Proof Game String Check
 
+Catch missing game strings before a build. The free Action compares two JSON catalogs for changed placeholders, missing keys and empty translations.
+
+**[Try the browser demo](https://locale-proof-game-localization.peakedart9.chatgpt.site/) · [Buy Locale Proof Studio for $39 once](https://app.lava.top/products/07777724-8cd8-4059-9c74-f0b96ce79dcd)**
+
+**Paid edition** — Check a folder of locales in one run and export JSON and JUnit findings for CI.
+
+```text
+Before  [exit 1]  Checked 1 source keys; 1 findings.
+After   [exit 0]  Checked 1 source keys; 0 findings.
+```
+
+Replace {points} in the translation with the source placeholder {score}.
+
+**Median 38.35 ms · p95 52.42 ms** · First output line shown for each run. 40 local processes on macOS ARM64, Node v24.22.3, corrected fixture, one warm-up. Includes process startup. Nearest-rank p95 is the 38th sorted duration. These timings describe this small check only.
+
 [![Verify release fixtures](https://github.com/vova12345678910/locale-proof-game-string-check/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/vova12345678910/locale-proof-game-string-check/actions/workflows/verify.yml?query=branch%3Amain)
 
-[Try the free JSON localization checker in your browser](https://locale-proof-game-localization.peakedart9.chatgpt.site/). Select **Try sample strings** to see a broken score placeholder and an empty pause label. Your own files are processed locally.
+## Reproduce the result
 
-Compare two JSON game locales during a build. Detect missing or extra keys, empty translations, leaf type changes and mismatched brace or printf placeholders. The files stay on the runner. Requires Bash and Node.js 18 or later. ICU plural expressions are outside the supported grammar.
+Run in a fresh clone using Bash. The example creates or replaces the named fixture files. The first check intentionally exits 1.
+
+```bash
+printf '%s' '{"hud":{"score":"Score {score}"}}' > en.json
+printf '%s' '{"hud":{"score":"Points {points}"}}' > fr.json
+LOCALE_SOURCE=en.json LOCALE_TARGET=fr.json node check.cjs
+printf '%s' '{"hud":{"score":"Points {score}"}}' > fr.json
+LOCALE_SOURCE=en.json LOCALE_TARGET=fr.json node check.cjs
+```
+
+## Run the free check in CI
+
+Save as `.github/workflows/release-check.yml`. Commit your input files or adjust the paths to your own checked-out data.
 
 ```yaml
-steps:
-  - uses: actions/checkout@v4
-  - uses: vova12345678910/locale-proof-game-string-check@b3936ccb7c44e3bdc27b5abbc9a57e16bc84bd47
-    with:
-      source: locales/en.json
-      translation: locales/fr.json
+name: Release check
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vova12345678910/locale-proof-game-string-check@407b2975c2792f61c6cd4188d372e201ac274562
+        with:
+          source: 'en.json'
+          translation: 'fr.json'
 ```
+
+## What the paid report adds
+
+The Studio fixture reports a placeholder mismatch at /hud/score and an empty /hud/pause label. The JUnit file identifies the failed checks in CI.
+
+**Illustrative cost calculation** — If a folder check saves five minutes per language across eight languages at $60 per hour, the avoided review time is worth $40.
+
+## File format and limitations
+
+Compare two JSON game locales during a build. Detect missing or extra keys, empty translations, leaf type changes and mismatched brace or printf placeholders. The files stay on the runner. Requires Bash and Node.js 18 or later. ICU plural expressions are outside the supported grammar.
 
 A clean comparison exits with status 0. Findings exit with status 1. Invalid inputs exit with status 2.
 
