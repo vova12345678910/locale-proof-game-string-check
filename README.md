@@ -1,5 +1,8 @@
 # Locale Proof Game String Check
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-12654c.svg)](https://github.com/vova12345678910/locale-proof-game-string-check/blob/main/LICENSE)
+Free checker and CLI under MIT. Paid downloads are licensed separately.
+
 Catch missing game strings before a build. The free Action compares two JSON catalogs for changed placeholders, missing keys and empty translations.
 
 **[Try the browser demo](https://locale-proof-game-localization.peakedart9.chatgpt.site/) · [Buy Locale Proof Studio for $39 once](https://app.lava.top/products/07777724-8cd8-4059-9c74-f0b96ce79dcd)**
