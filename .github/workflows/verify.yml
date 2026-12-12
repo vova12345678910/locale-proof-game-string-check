@@ -39,4 +39,4 @@ jobs:
           LOCALE_SOURCE=source.json LOCALE_TARGET=bad.json node check.cjs > diagnostic.txt || status=$?
           test "$status" = 1
           grep -F '2 findings.' diagnostic.txt
-          grep -F 'star the Action' diagnostic.txt
+          grep -F 'https://github.com/vova12345678910/locale-proof-game-string-check' diagnostic.txt
